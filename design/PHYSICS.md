@@ -40,5 +40,7 @@ Its own repository and package, with its own version and changelog discipline: a
 
 ## Deliberately not in this version
 
+- **A `contacts` option on joints** — filed by the first consumer (the Tyto robot arm simulation, 2026-12-01): an option on `addJoint` (or the joint handle) to disable collisions between two joint-connected bodies without reaching for the raw engine handle. The arm's original need was later removed by true-surface geometry (tapered link ends, contacts left on), so the request stands as a known consumer ask, unbuilt, rather than a blocker.
+
 - **A Photonic-scene binding helper** (creating bodies straight from scene handles with matching shapes). The duck-typed bind is enough for the first consumers; a helper earns its place when a second consumer repeats the same wiring.
 - **Events, raycasts, and character controllers** — Rapier has them; no scene here needs them yet.
