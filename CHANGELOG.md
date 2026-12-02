@@ -1,6 +1,6 @@
-# Changelog — @codecube/photonic-physics
+# Changelog — @codecube/vectis
 
-All notable changes to the physics package are recorded here. The package follows Semantic Versioning; the version in this folder's package.json is its source of truth. Nothing is published to npm except on the owner's explicit word.
+All notable changes to the package are recorded here. The package began as @codecube/photonic-physics inside the Photonic repo (0.1.0–0.3.0); on 2026-12-02 it moved to its own repository (joelmartinez/vectis) and took the name @codecube/vectis, with no functional change. The package follows Semantic Versioning; the version in this folder's package.json is its source of truth. Nothing is published to npm except on the owner's explicit word.
 
 ## [0.3.0] - 2026-12-01
 

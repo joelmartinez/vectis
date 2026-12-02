@@ -1,4 +1,4 @@
-// Photonic Physics — a small rigid-body API over Rapier. See design/PHYSICS.md.
+// Vectis — a small rigid-body API over Rapier. See design/PHYSICS.md.
 // The ES build of rapier3d-compat is imported by path: the package has no
 // exports map and its package "main" is a CommonJS file, which Node's ESM
 // loader rejects; the .es.js file is the same build bundlers pick anyway.

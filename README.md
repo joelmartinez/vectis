@@ -1,17 +1,17 @@
-# Photonic Physics
+# Vectis
 
-Rigid-body physics for Photonic scenes: a small API over the Rapier engine, so a scene can drop, collide, and articulate the objects it draws. It is a separate package from the renderer — `@codecube/photonic-physics` — living in this folder of the Photonic repo, with its own version. The design record, the engine choice and its reasons, and the limits of this first version are in `../design/PHYSICS.md`.
+Rigid-body physics for 3D scenes: a small API over the Rapier engine, so a scene can drop, collide, and articulate the objects it draws. Vectis runs beside a renderer — it simulates rigid bodies and writes each body's position and rotation back into the object the scene draws. The package is `@codecube/vectis`. The design record, the engine choice and its reasons, and the limits of this first version are in `design/PHYSICS.md`.
 
 ```js
-import { createPhysicsWorld } from '@codecube/photonic-physics';
+import { createPhysicsWorld } from '@codecube/vectis';
 ```
 
-Until npm publishing (which happens only on the owner's word), consumers use the peer-checkout convention: the photonic repo sits beside the consuming project, referenced by relative path under the package name — `"@codecube/photonic-physics": "file:../photonic/physics"`.
+Until npm publishing (which happens only on the owner's word), consumers use the peer-checkout convention: the vectis repo sits beside the consuming project, referenced by relative path under the package name — `"@codecube/vectis": "file:../vectis"`.
 
 ## Smallest use
 
 ```js
-import { createPhysicsWorld } from '@codecube/photonic-physics';
+import { createPhysicsWorld } from '@codecube/vectis';
 
 const world = await createPhysicsWorld();
 world.addBody({ type: 'fixed', shape: { kind: 'cuboid', halfExtents: { x: 10, y: 0.5, z: 10 } }, position: { x: 0, y: -0.5, z: 0 } });
@@ -30,4 +30,4 @@ A body's collider can come from a drawn object's geometry instead of a named sha
 
 ## Proof
 
-`npm test` in this folder runs the headless proof: a box falls and rests on a fixed ground body at the height its shape predicts, a link on a revolute joint swings under gravity while holding its joint radius, a motor drives a hanging link to a target angle and holds it (and frees it again on `stopMotor`), a motor drives a slider to a target position and then at a steady velocity, and colliders built from a drawn object's geometry — a hull that falls and rests like the shape it wraps, a fixed trimesh a ball rests on, and a BufferGeometry-shaped source — behave the same way, while flat points that form no hull throw.
+`npm test` in this repo runs the headless proof: a box falls and rests on a fixed ground body at the height its shape predicts, a link on a revolute joint swings under gravity while holding its joint radius, a motor drives a hanging link to a target angle and holds it (and frees it again on `stopMotor`), a motor drives a slider to a target position and then at a steady velocity, and colliders built from a drawn object's geometry — a hull that falls and rests like the shape it wraps, a fixed trimesh a ball rests on, and a BufferGeometry-shaped source — behave the same way, while flat points that form no hull throw.
