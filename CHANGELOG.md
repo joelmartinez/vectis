@@ -4,6 +4,8 @@ All notable changes to the package are recorded here. The package began as @code
 
 ## [0.3.0] - 2026-12-01
 
+Published 2026-12-04 from the public GitHub repository (joelmartinez/vectis): consumers depend on `"@codecube/vectis": "github:joelmartinez/vectis"`, verified by a clean install and import. npm registry publishing remains on the owner's explicit word.
+
 ### Added
 
 - Colliders built from a drawn object's geometry: `shapeFromGeometry(source, kind)` reads the plain data Photonic's `addGeometry` takes (`{ positions, indices }`), a THREE.BufferGeometry, or a mesh-like object carrying either under `.geometry`, and returns a `convexHull` shape (the default) or a `trimesh` shape; `addBody({ geometry, collider })` is the one-call form, and a `convexMesh` shape kind (vertices plus indices) is available directly. One engine behaviour found while proving this is recorded in `../design/PHYSICS.md`: this engine build returns a hull for flat, coplanar points instead of failing, so hull shapes first check that their points have real volume and throw plainly when they do not. The headless proof grows to fifteen checks: a hull built from drawn geometry falls and rests at the same height as its cuboid twin, a ball rests on a fixed trimesh built from drawn geometry, a hull built from a BufferGeometry-shaped source rests at the same height, and flat points throw.

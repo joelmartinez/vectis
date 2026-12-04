@@ -6,7 +6,7 @@ Rigid-body physics for 3D scenes: a small API over the Rapier engine, so a scene
 import { createPhysicsWorld } from '@codecube/vectis';
 ```
 
-Until npm publishing (which happens only on the owner's word), consumers use the peer-checkout convention: the vectis repo sits beside the consuming project, referenced by relative path under the package name — `"@codecube/vectis": "file:../vectis"`.
+Vectis is published from its public GitHub repository: consumers depend on it with `"@codecube/vectis": "github:joelmartinez/vectis"` and import from `@codecube/vectis` as usual. For local development the peer-checkout convention still works — the vectis repo beside the consuming project, referenced by relative path under the package name as `"@codecube/vectis": "file:../vectis"`. npm registry publishing happens only on the owner's word.
 
 ## Smallest use
 

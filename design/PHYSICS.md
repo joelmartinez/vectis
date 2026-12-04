@@ -32,7 +32,7 @@ The whole first-version surface is one factory, one world, and body handles:
 
 ## Packaging
 
-Its own repository and package, with its own version and changelog discipline: a renderer stays dependency-light, a consumer that needs physics takes both, and a consumer that does not never pays the engine's size. Until npm publishing — the owner's word only — consumers use the peer-checkout convention: `"@codecube/vectis": "file:../vectis"` with imports from `@codecube/vectis`. Three is an optional peer, declared for version alignment only; the runtime never imports it.
+Its own repository and package, with its own version and changelog discipline: a renderer stays dependency-light, a consumer that needs physics takes both, and a consumer that does not never pays the engine's size. Since 2026-12-04 the package is published from its public GitHub repository: consumers depend on `"@codecube/vectis": "github:joelmartinez/vectis"` and import from `@codecube/vectis`; the peer-checkout convention (`"file:../vectis"`) remains the local-development form. npm registry publishing stays on the owner's word only. Three is an optional peer, declared for version alignment only; the runtime never imports it.
 
 ## Verification
 
