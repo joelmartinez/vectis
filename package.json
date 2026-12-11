@@ -28,14 +28,6 @@
   "main": "./src/index.js",
   "module": "./src/index.js",
   "name": "@codecube/vectis",
-  "peerDependencies": {
-    "three": "^0.170.0"
-  },
-  "peerDependenciesMeta": {
-    "three": {
-      "optional": true
-    }
-  },
   "private": false,
   "repository": {
     "type": "git",
